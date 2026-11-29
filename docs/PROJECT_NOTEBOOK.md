@@ -73,3 +73,11 @@ No existing project notebook or work log was present in the default-branch tree 
 - Latest `getBuild` poll still reports `building`; no successful build or rollout is confirmed yet. Dada app remains reported `Ready` on the previous image digest `39679c06ef6c2d4626f9ce278f4c72fbe1712caecd8989f2c5917129fdc97af4`.
 - Runtime logs immediately before the build show Telegram Bot API requests returning HTTP 200 and presentation GIFs cached in RU/EN/DE. This verifies the pre-existing bot runtime was communicating, not that the new banner is deployed.
 - Next action: continue polling build `5a81d416-33a6-4132-9105-14fbc9fd970e`; after success verify new image digest/Ready phase and ask user to check `/start` or presentation in Telegram. If failed or stuck, inspect Dada build outcome before retrying; do not trigger duplicate builds.
+
+
+## Checkpoint 0075 — Telegram-проверка баннера пользователем (2026-11-30)
+- Пользователь прислал скриншот реального чата `@Prizora_GlobalBot` после `/start`.
+- Скриншот подтверждает, что презентационный JPG отправляется отдельным сообщением выше существующего GIF с барабаном; оба медиа отображаются в правильном порядке. Следовательно, новая версия баннера фактически дошла до Telegram-пользователя.
+- Визуально баннер виден, но на скриншоте сжатие Telegram уменьшает читаемость мелких деталей; отдельный вывод о качестве исходного файла по скриншоту не делаем.
+- В подписи всё ещё написано «PRIZORA — премиальная платформа конкурсов и розыгрышей». Это устаревшее позиционирование и должно быть исправлено в рамках согласованного перехода на полностью бесплатную основную платформу. Не менять текст отдельно без проверки локализаций/точки отправки.
+- Dada build ранее завершился SUCCESS, новый pod стартовал, Telegram Bot API отвечал HTTP 200; пользовательский скриншот теперь подтверждает фактическую отправку баннера. При этом ранее замеченное несовпадение digest сборки и digest, показанного приложением, остаётся отдельным техническим вопросом для сверки.
