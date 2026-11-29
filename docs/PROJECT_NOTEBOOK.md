@@ -63,3 +63,13 @@ No existing project notebook or work log was present in the default-branch tree 
 
 ## Checkpoints
 - 0073 — 2026-11-30: resumed PRIZORA; see WORK_LOG for Dada readiness, PR #34 banner status and next actions.
+
+
+## Checkpoint 0074 — Telegram banner merged; Dada build in progress (2026-11-30)
+- PR #34 merged into `main` by squash commit `174954ad927b571cc06850d6aada8f4f0fec301d`.
+- Banner asset `assets/prizora-presentation-banner.jpg` visually inspected and opened successfully; it shows PRIZORA presentation artwork. The Telegram send code posts it immediately before the existing animated wheel.
+- PR head CI runs `46114075507` and `46114075467` both completed successfully.
+- Dada bot manual build queued: build ID `5a81d416-33a6-4132-9105-14fbc9fd970e`, branch `main`, source `git`, target head `174954ad927b571cc06850d6aada8f4f0fec301d`.
+- Latest `getBuild` poll still reports `building`; no successful build or rollout is confirmed yet. Dada app remains reported `Ready` on the previous image digest `39679c06ef6c2d4626f9ce278f4c72fbe1712caecd8989f2c5917129fdc97af4`.
+- Runtime logs immediately before the build show Telegram Bot API requests returning HTTP 200 and presentation GIFs cached in RU/EN/DE. This verifies the pre-existing bot runtime was communicating, not that the new banner is deployed.
+- Next action: continue polling build `5a81d416-33a6-4132-9105-14fbc9fd970e`; after success verify new image digest/Ready phase and ask user to check `/start` or presentation in Telegram. If failed or stuck, inspect Dada build outcome before retrying; do not trigger duplicate builds.
