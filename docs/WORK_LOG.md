@@ -55,3 +55,13 @@
 - No Dada build trigger or deployment.
 - No tariff removal code change yet.
 - No secrets read or exposed.
+
+
+## 2026-11-30 — checkpoint 0074: баннер Telegram объединён, сборка Dada выполняется
+- PR #34 успешно объединён в `main` методом squash: commit `174954ad927b571cc06850d6aada8f4f0fec301d`.
+- Изображение `assets/prizora-presentation-banner.jpg` открыто и визуально проверено; в коде отправляется отдельным фото перед существующей анимацией колеса.
+- Последние CI workflow на PR head: `46114075507` и `46114075467` — оба SUCCESS.
+- Запущена ручная сборка Dada Cloud для `prizora-bot`, ветка `main`, целевой HEAD `174954ad927b571cc06850d6aada8f4f0fec301d`. Build ID: `5a81d416-33a6-4132-9105-14fbc9fd970e`.
+- Последний опрос Dada показывает `building`. Успешная сборка и раскатка пока НЕ подтверждены. Приложение пока показывает прежний image digest `39679c06ef6c2d4626f9ce278f4c72fbe1712caecd8989f2c5917129fdc97af4` и фазу `Ready`.
+- В логах до сборки видны HTTP 200 от Telegram Bot API и кэширование презентационного GIF на RU/EN/DE. Это подтверждает работу прежнего процесса, но не установку нового баннера.
+- Следующий шаг: продолжить проверку build ID `5a81d416-33a6-4132-9105-14fbc9fd970e`; после SUCCESS сверить новый image digest и Ready, затем проверить `/start`/презентацию в Telegram. При ошибке или зависании изучить результат сборки до любой повторной попытки. Не запускать дубликат сборки.
